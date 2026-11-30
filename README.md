@@ -7,7 +7,7 @@ Panel estratégico con objetivos, Gantt, evidencias y calendario de publicacione
 1. Importa el repositorio en Vercel. El proyecto usa el HTML de la raíz y la función `api/avance.js`; no requiere un proceso de compilación.
 2. En la configuración del proyecto en Vercel, crea la variable de entorno **`GITHUB_CONTENT_TOKEN`** para el entorno donde se desplegará. Su valor debe ser un token nuevo y limitado a este repositorio, con permiso de lectura y escritura de contenidos. Configúralo directamente en Vercel, sin colocarlo en archivos ni compartirlo en chats.
 3. Despliega o vuelve a desplegar después de configurar la variable. Sin ella, el panel abrirá, pero el avance compartido no estará disponible.
-4. Abre la URL desplegada y ve a **Avance compartido del equipo**. Si existe información compartida, cárgala antes de editar. Pulsa **Guardar avance del equipo** para publicar los cambios. El guardado es manual.
+4. Abre la URL desplegada y ve a **Avance compartido del equipo**. Si existe información compartida, cárgala antes de editar. Los cambios se guardan automáticamente unos segundos después de editar; también puedes pulsar **Guardar avance del equipo**. Espera el mensaje de confirmación antes de cerrar la página.
 
 Si otro integrante guardó desde la última carga, el panel detecta el conflicto y no sobrescribe su trabajo. Exporta el avance local y coordina la revisión antes de cargar la versión compartida. No hay fusión automática ni importación del JSON exportado.
 
