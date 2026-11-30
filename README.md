@@ -1,22 +1,24 @@
 # Ermitaño Pep — Panel MVP
 
-Panel estratégico para organizar el lanzamiento de contenido en redes sociales. Incluye objetivos, gestión de tareas con Gantt, evidencias y calendario editorial.
+Panel estratégico con objetivos, Gantt, evidencias y calendario de publicaciones. El equipo puede usar el panel sin cuentas de GitHub.
 
-## Uso
+## Preparar el despliegue en Vercel
 
-Abre `index.html` en un navegador moderno. El panel es autónomo y no necesita instalación para mostrar su contenido.
+1. Importa el repositorio en Vercel. El proyecto usa el HTML de la raíz y la función `api/avance.js`; no requiere un proceso de compilación.
+2. En la configuración del proyecto en Vercel, crea la variable de entorno **`GITHUB_CONTENT_TOKEN`** para el entorno donde se desplegará. Su valor debe ser un token nuevo y limitado a este repositorio, con permiso de lectura y escritura de contenidos. Configúralo directamente en Vercel, sin colocarlo en archivos ni compartirlo en chats.
+3. Despliega o vuelve a desplegar después de configurar la variable. Sin ella, el panel abrirá, pero el avance compartido no estará disponible.
+4. Abre la URL desplegada y ve a **Avance compartido del equipo**. Si existe información compartida, cárgala antes de editar. Pulsa **Guardar avance del equipo** para publicar los cambios. El guardado es manual.
 
-Las tareas, publicaciones e imágenes se guardan en el navegador y dispositivo utilizado; no se sincronizan entre equipos ni usuarios. El almacenamiento al abrir archivos locales depende del navegador. **Exportar avance** descarga una copia JSON; el panel no incluye importación de esa copia.
+Si otro integrante guardó desde la última carga, el panel detecta el conflicto y no sobrescribe su trabajo. Exporta el avance local y coordina la revisión antes de cargar la versión compartida. No hay fusión automática ni importación del JSON exportado.
 
-Al alojar la página en un servidor o cambiar de navegador, los datos guardados localmente no se trasladan automáticamente. Una versión compartida necesitará almacenamiento en servidor y controles de acceso.
+## Datos y acceso
 
-## Trabajo compartido en GitHub
+**El repositorio es público y la edición está abierta:** cualquier persona que pueda acceder a la aplicación desplegada podrá modificar el avance. Las tareas, publicaciones, notas, enlaces, evidencias y su historial son públicos. No incluyas información privada. Esta versión no identifica usuarios ni impide cambios maliciosos. Restringir la aplicación a un equipo requiere añadir autenticación y control de acceso antes de su uso público.
 
-La sección **Avance del equipo** permite cargar y guardar manualmente los datos en `datos/avance-equipo.json`, en la rama `main`. Cada integrante necesita acceso de escritura al repositorio y un token personal de GitHub con permiso de lectura y escritura de contenido para este repositorio. El token se mantiene solo en la memoria de la página hasta cerrarla o desconectarse; no se guarda en el proyecto.
+La información compartida se guarda en `datos/avance-equipo.json` y las imágenes se dividen en partes dentro de `datos/imagenes/`. La creación de commits solo con cambios en `datos/` está configurada para omitir compilaciones innecesarias en Vercel. Las imágenes grandes y su historial aumentan el tamaño del repositorio; para archivos pesados o frecuentes se recomienda enlazar almacenamiento externo.
 
-1. Abre el panel actualizado y conecta tu cuenta con tu token personal.
-2. Si ya existe un avance compartido, pulsa **Cargar avance del equipo** antes de editar. Esta operación reemplaza el avance local de este navegador.
-3. Trabaja en las tareas o publicaciones y pulsa **Guardar avance en GitHub**. Los cambios no se envían automáticamente.
-4. Si otra persona guardó desde la última carga, se bloquea el guardado para evitar sobrescribir su trabajo. Exporta tu avance local para conservarlo y coordina la revisión con el equipo antes de cargar la versión compartida. La aplicación no fusiona los cambios ni importa el JSON exportado automáticamente.
+Las ediciones también quedan en el navegador del usuario. Abrir directamente `index.html` permite consultar y editar localmente, pero la conexión compartida necesita la aplicación desplegada. Los datos previos guardados en un archivo local no se trasladan automáticamente al dominio de Vercel.
 
-El archivo compartido incluye tareas, notas, publicaciones, enlaces y evidencias; el contenido y su historial serán públicos. No subas información privada. El archivo compartido admite hasta 50 MB en total; para materiales grandes conviene guardar enlaces.
+## Pruebas
+
+Con Node.js instalado ejecuta `node --test test/avance.test.js`. Estas pruebas usan un servicio GitHub simulado y no escriben en el repositorio remoto.
